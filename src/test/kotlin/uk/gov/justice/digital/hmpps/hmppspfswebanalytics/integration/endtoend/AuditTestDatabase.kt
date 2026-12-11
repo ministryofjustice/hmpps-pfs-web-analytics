@@ -27,7 +27,7 @@ class AuditTestDatabase @Autowired constructor(
   override var webTestClient: WebTestClient,
 ) : QueueListenerIntegrationTest() {
 
-  private val basicAuditEvent = AuditEvent(what = "basicAuditEvent", service = "hmpps-prisoner-audit-poc-ui")
+  private val basicAuditEvent = AuditEvent(what = "basicAuditEvent", service = "hmpps-pfs-web-analytics-producer")
 
   @Test
   fun `will consume an audit event message`() {
@@ -53,7 +53,7 @@ class AuditTestDatabase @Autowired constructor(
     await.atMost(5, TimeUnit.SECONDS) untilCallTo { getNumberOfMessagesCurrentlyOnPrisonerAuditQueue() } matches { it == 0 }
 
     verify(telemetryClient).trackEvent(
-      eq("hmpps-prisoner-audit"),
+      eq("hmpps-pfs-web-analytics"),
       check {
         assertThat(it["what"]).isEqualTo("OFFENDER_DELETED")
         assertThat(it["when"]).isEqualTo("2021-01-25T12:30:00Z")
@@ -79,7 +79,7 @@ class AuditTestDatabase @Autowired constructor(
 
     await.atMost(5, TimeUnit.SECONDS) untilCallTo { mockingDetails(prisonerAuditRepository).invocations.size } matches { it == 1 }
 
-    verify(telemetryClient).trackEvent(eq("hmpps-prisoner-audit"), any(), isNull())
+    verify(telemetryClient).trackEvent(eq("hmpps-pfs-web-analytics"), any(), isNull())
     verify(prisonerAuditRepository).save(any<PrisonerAuditEvent>())
   }
 
@@ -104,7 +104,7 @@ class AuditTestDatabase @Autowired constructor(
 
     await.atMost(5, TimeUnit.SECONDS) untilCallTo { mockingDetails(prisonerAuditRepository).invocations.size } matches { it == 1 }
 
-    verify(telemetryClient).trackEvent(eq("hmpps-prisoner-audit"), any(), isNull())
+    verify(telemetryClient).trackEvent(eq("hmpps-pfs-web-analytics"), any(), isNull())
     verify(prisonerAuditRepository).save(auditEvent.toPrisonerAuditEvent())
   }
 }

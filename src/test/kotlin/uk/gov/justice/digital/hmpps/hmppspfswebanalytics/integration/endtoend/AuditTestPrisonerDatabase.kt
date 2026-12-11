@@ -45,7 +45,7 @@ class AuditTestPrisonerDatabase @Autowired constructor(
     await.atMost(5, TimeUnit.SECONDS) untilCallTo { getNumberOfMessagesCurrentlyOnPrisonerAuditQueue() } matches { it == 0 }
 
     verify(telemetryClient).trackEvent(
-      eq("hmpps-prisoner-audit"),
+      eq("hmpps-pfs-web-analytics"),
       check {
         assertThat(it["what"]).isEqualTo("VISITS_VIEWED")
         assertThat(it["when"]).isEqualTo("2021-01-25T12:30:00Z")
